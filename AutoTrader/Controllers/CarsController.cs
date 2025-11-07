@@ -81,7 +81,7 @@ namespace AutoTrader.Controllers
             }
         }
         [HttpPut]
-        public ActionResult PutRecord(int id, UpdateCarDto updateCarDto){
+        public ActionResult Update(int id, UpdateCarDto updateCarDto){
             using (var context = new CarDbContext())
             {
                 var existingCar = context.Cars.FirstOrDefault(car => car.Id == id);
@@ -95,7 +95,7 @@ namespace AutoTrader.Controllers
                     context.Cars.Update(existingCar);
                     context.SaveChanges();
 
-                    return Ok(new { message = "Sikeres frissítés!" });
+                    return Ok(new { message = "Sikeres frissítés!" , result = existingCar});
                 }
                 return NotFound(new { message = "Nincs mit frissíteni!" });
             }

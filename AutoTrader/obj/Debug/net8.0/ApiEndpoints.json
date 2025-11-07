@@ -63,7 +63,7 @@
   },
   {
     "ContainingType": "AutoTrader.Controllers.CarsController",
-    "Method": "PutRecord",
+    "Method": "Update",
     "RelativePath": "api/Cars",
     "HttpMethod": "PUT",
     "IsController": true,
